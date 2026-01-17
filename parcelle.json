@@ -1,0 +1,7 @@
+{
+    "nom": "Parcelle Bravo",
+    "superficie": 2.5,
+    "seuilHumiditMin": 30,
+    "seuilHumiditMax": 70,
+    "capteurId": 1
+}

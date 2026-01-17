@@ -1,0 +1,7 @@
+{
+    "nom": "TestPS",
+    "superficie": 1,
+    "seuilHumiditMin": 20,
+    "seuilHumiditMax": 60,
+    "capteurId": 1
+}

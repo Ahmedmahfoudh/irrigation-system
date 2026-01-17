@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: gateway-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+      default-filters:
+        - name: DedupeResponseHeader
+          args:
+            name: Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            strategy: RETAIN_UNIQUE
+      routes:
+        - id: capteurs
+          uri: lb://capteurs-service
+          predicates:
+            - Path=/api/capteurs/**
+
+        - id: mesures
+          uri: lb://capteurs-service
+          predicates:
+            - Path=/api/mesures/**
+
+        - id: parcelles
+          uri: lb://irrigation-service
+          predicates:
+            - Path=/api/parcelles/**
+
+        - id: actions
+          uri: lb://irrigation-service
+          predicates:
+            - Path=/api/actions/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: 
+              - "http://localhost:4200"
+              - "http://localhost"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: true
